@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: คู่มือ SQL ฉบับเริ่มต้น (Dark Theme)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .code-block {
+            background-color: #1F2937;
+            color: #D1D5DB;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .sql-keyword {
+            color: #60A5FA; /* blue-400 */
+        }
+        .sql-string {
+            color: #A7F3D0; /* green-200 */
+        }
+        .sql-function {
+            color: #FBBF24; /* amber-400 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#00A6ED]">คู่มือ SQL ฉบับเริ่มต้น</h1>
+            <p class="text-lg md:text-xl mt-4 text-gray-400">สรุปภาพรวมภาษาสำหรับจัดการฐานข้อมูลให้เข้าใจง่ายในหน้าเดียว</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section class="bg-gray-800 rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-6 text-[#F6511D]">SQL คืออะไร?</h2>
+                <div class="text-center">
+                    <p class="text-7xl md:text-9xl font-bold text-[#00A6ED]">"ภาษา"</p>
+                    <p class="mt-4 text-lg text-gray-300">ที่เราใช้ <span class="font-semibold text-[#F6511D]">"คุย"</span> หรือ <span class="font-semibold text-[#F6511D]">"สั่งงาน"</span> ฐานข้อมูล<br>เหมือนการสั่งให้บรรณารักษ์ไปหาหนังสือในห้องสมุดขนาดใหญ่นั่นเอง</p>
+                </div>
+            </section>
+            
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#7FB800]">องค์ประกอบหลักของฐานข้อมูล</h2>
+                <div class="bg-gray-800 rounded-lg shadow-lg p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row items-center justify-around space-y-8 md:space-y-0 md:space-x-4">
+                        <div class="text-center">
+                            <div class="p-6 bg-[#00A6ED] text-white rounded-lg text-2xl font-bold shadow-lg">ตาราง (Table)</div>
+                            <p class="mt-2 text-gray-400">ที่เก็บข้อมูลหลัก</p>
+                        </div>
+                        <div class="text-4xl text-[#FFB400] font-bold hidden md:block">→</div>
+                        <div class="text-4xl text-[#FFB400] font-bold md:hidden">↓</div>
+                        <div class="text-center">
+                            <div class="p-6 bg-[#7FB800] text-white rounded-lg text-2xl font-bold shadow-lg">แถว (Row)</div>
+                             <p class="mt-2 text-gray-400">ข้อมูล 1 ชุด</p>
+                        </div>
+                        <div class="text-4xl text-[#FFB400] font-bold hidden md:block">→</div>
+                        <div class="text-4xl text-[#FFB400] font-bold md:hidden">↓</div>
+                        <div class="text-center">
+                            <div class="p-6 bg-[#F6511D] text-white rounded-lg text-2xl font-bold shadow-lg">คอลัมน์ (Column)</div>
+                            <p class="mt-2 text-gray-400">ประเภทของข้อมูล</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#FFB400]">4 คำสั่งพื้นฐานที่ใช้บ่อยที่สุด (CRUD)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-center mb-4">สัดส่วนการใช้งาน (โดยประมาณ)</h3>
+                        <div class="chart-container">
+                            <canvas id="crudChart"></canvas>
+                        </div>
+                        <p class="text-center mt-4 text-gray-400">จะเห็นได้ว่า <span class="font-bold text-[#00A6ED]">SELECT</span> เป็นคำสั่งที่ถูกใช้งานบ่อยที่สุดในการทำงานกับข้อมูล</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg shadow-lg p-5 flex items-center space-x-4">
+                            <span class="text-4xl">🔍</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#00A6ED]">SELECT (Read)</h4>
+                                <p class="text-gray-400">ใช้อ่านหรือดึงข้อมูลที่ต้องการ</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-lg p-5 flex items-center space-x-4">
+                            <span class="text-4xl">➕</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#7FB800]">INSERT (Create)</h4>
+                                <p class="text-gray-400">ใช้เพิ่มข้อมูลใหม่เข้าไปในตาราง</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-lg p-5 flex items-center space-x-4">
+                            <span class="text-4xl">✏️</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#FFB400]">UPDATE (Update)</h4>
+                                <p class="text-gray-400">ใช้แก้ไขข้อมูลที่มีอยู่แล้ว</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-lg p-5 flex items-center space-x-4">
+                            <span class="text-4xl">🗑️</span>
+                            <div>
+                                <h4 class="font-bold text-lg text-[#F6511D]">DELETE (Delete)</h4>
+                                <p class="text-gray-400">ใช้ลบข้อมูลที่ไม่ต้องการ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#60A5FA]">ตัวอย่างโค้ดและสถานการณ์จริง</h2>
+                <div class="space-y-8">
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-3">1. ค้นหาข้อมูลแบบเจาะจง (`LIKE`, `AND`)</h3>
+                        <p class="text-gray-400 mb-4">สถานการณ์: ต้องการค้นหานักเรียนชั้น ม.10 ที่มีชื่อขึ้นต้นด้วย 'สม'</p>
+                        <div class="code-block">
+                            <span class="sql-keyword">SELECT</span> FirstName, LastName<br>
+                            <span class="sql-keyword">FROM</span> Students<br>
+                            <span class="sql-keyword">WHERE</span> Grade = 10 <span class="sql-keyword">AND</span> FirstName <span class="sql-keyword">LIKE</span> <span class="sql-string">'สม%'</span>;
+                        </div>
+                        <p class="mt-3 text-sm text-gray-500">เครื่องหมาย `%` ใช้แทนตัวอักษรอะไรก็ได้ กี่ตัวก็ได้</p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-6">
+                        <h3 class="font-bold text-xl mb-3">2. จัดกลุ่มและกรองผลลัพธ์ของกลุ่ม (`HAVING`)</h3>
+                        <p class="text-gray-400 mb-4">สถานการณ์: ต้องการหาว่าชั้นเรียนไหนมีนักเรียนมากกว่า 1 คน</p>
+                        <div class="code-block">
+                            <span class="sql-keyword">SELECT</span> Grade, <span class="sql-function">COUNT</span>(StudentID) <span class="sql-keyword">AS</span> NumberOfStudents<br>
+                            <span class="sql-keyword">FROM</span> Students<br>
+                            <span class="sql-keyword">GROUP BY</span> Grade<br>
+                            <span class="sql-keyword">HAVING</span> <span class="sql-function">COUNT</span>(StudentID) > 1;
+                        </div>
+                        <p class="mt-3 text-sm text-gray-500">`WHERE` ใช้กรองข้อมูล "ก่อน" จัดกลุ่ม ส่วน `HAVING` ใช้กรอง "หลัง" จากจัดกลุ่มแล้ว</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-[#7FB800]">เจาะลึกการเชื่อมตาราง (JOIN)</h2>
+                <div class="bg-gray-800 rounded-lg shadow-lg p-6 md:p-8 space-y-10">
+                    <p class="text-center text-gray-400">JOIN คือหัวใจของการดึงข้อมูลจากฐานข้อมูลเชิงสัมพันธ์ ใช้เพื่อรวมแถวจากสองตารางหรือมากกว่า โดยอ้างอิงจากคอลัมน์ที่เกี่ยวข้องกัน</p>
+            
+                    <div class="grid md:grid-cols-2 gap-8 items-center border-b border-gray-700 pb-8">
+                        <div>
+                            <h3 class="font-bold text-xl text-[#00A6ED] mb-2">INNER JOIN (JOIN พื้นฐาน)</h3>
+                            <p class="text-gray-400 mb-4">ดึงข้อมูลเฉพาะแถวที่มีค่าตรงกันใน <span class="font-semibold">ทั้งสองตาราง</span> เท่านั้น</p>
+                            <div class="code-block">
+                                <span class="sql-keyword">SELECT</span> s.FirstName, c.CourseName<br>
+                                <span class="sql-keyword">FROM</span> Students s<br>
+                                <span class="sql-keyword">INNER JOIN</span> Enrollments e <span class="sql-keyword">ON</span> s.StudentID = e.StudentID<br>
+                                <span class="sql-keyword">JOIN</span> Courses c <span class="sql-keyword">ON</span> e.CourseID = c.CourseID;
+                            </div>
+                        </div>
+                        <div class="flex justify-center items-center">
+                            <div class="relative w-40 h-28">
+                                <div class="absolute top-0 left-0 w-28 h-28 rounded-full bg-blue-500 opacity-30 flex items-center justify-start pl-4 text-white">Students</div>
+                                <div class="absolute top-0 right-0 w-28 h-28 rounded-full bg-green-500 opacity-30 flex items-center justify-end pr-4 text-white">Courses</div>
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-28 flex items-center justify-center font-bold text-lg text-white z-10">ผลลัพธ์</div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="grid md:grid-cols-2 gap-8 items-center border-b border-gray-700 pb-8">
+                        <div class="flex justify-center items-center md:order-last">
+                             <div class="relative w-40 h-28">
+                                <div class="absolute top-0 left-0 w-28 h-28 rounded-full bg-blue-500 opacity-50 flex items-center justify-center font-bold text-lg text-white">ผลลัพธ์</div>
+                                <div class="absolute top-0 right-0 w-28 h-28 rounded-full bg-green-500 opacity-30"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-[#7FB800] mb-2">LEFT JOIN</h3>
+                            <p class="text-gray-400 mb-4">ดึงข้อมูล <span class="font-semibold">ทั้งหมดจากตารางด้านซ้าย</span> (Students) และข้อมูลที่ตรงกันจากตารางด้านขวา ถ้าไม่มีข้อมูลที่ตรงกัน จะแสดงเป็น NULL</p>
+                            <div class="code-block">
+                                <span class="sql-keyword">SELECT</span> s.FirstName, e.CourseID<br>
+                                <span class="sql-keyword">FROM</span> Students s<br>
+                                <span class="sql-keyword">LEFT JOIN</span> Enrollments e <span class="sql-keyword">ON</span> s.StudentID = e.StudentID;
+                            </div>
+                        </div>
+                    </div>
+            
+                     <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="font-bold text-xl text-[#FFB400] mb-2">RIGHT JOIN</h3>
+                            <p class="text-gray-400 mb-4">ดึงข้อมูล <span class="font-semibold">ทั้งหมดจากตารางด้านขวา</span> (Courses) และข้อมูลที่ตรงกันจากตารางด้านซ้าย ถ้าไม่มีข้อมูลที่ตรงกัน จะแสดงเป็น NULL</p>
+                            <div class="code-block">
+                                <span class="sql-keyword">SELECT</span> c.CourseName, s.FirstName<br>
+                                <span class="sql-keyword">FROM</span> Students s<br>
+                                <span class="sql-keyword">RIGHT JOIN</span> Enrollments e <span class="sql-keyword">ON</span> s.StudentID = e.StudentID<br>
+                                <span class="sql-keyword">RIGHT JOIN</span> Courses c <span class="sql-keyword">ON</span> e.CourseID = c.CourseID;
+                            </div>
+                        </div>
+                        <div class="flex justify-center items-center">
+                             <div class="relative w-40 h-28">
+                                <div class="absolute top-0 left-0 w-28 h-28 rounded-full bg-blue-500 opacity-30"></div>
+                                <div class="absolute top-0 right-0 w-28 h-28 rounded-full bg-green-500 opacity-50 flex items-center justify-center font-bold text-lg text-white">ผลลัพธ์</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-700">
+            <p class="text-gray-500">ฝึกฝนบ่อยๆ เพื่อความคล่องแคล่วในการใช้งาน SQL</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const crudCtx = document.getElementById('crudChart').getContext('2d');
+            new Chart(crudCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['SELECT (อ่าน)', 'INSERT (เพิ่ม)', 'UPDATE (แก้ไข)', 'DELETE (ลบ)'],
+                    datasets: [{
+                        label: 'สัดส่วนการใช้งาน',
+                        data: [70, 10, 15, 5],
+                        backgroundColor: ['#00A6ED', '#7FB800', '#FFB400', '#F6511D'],
+                        borderColor: '#1F2937', // bg-gray-800
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            labels: {
+                                color: '#D1D5DB' // text-gray-300
+                            }
+                        }
+                    }
+                }
+            });
+
+            const gradeCtx = document.getElementById('gradeChart');
+            if (gradeCtx) {
+                new Chart(gradeCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['ม.10', 'ม.11', 'ม.12'],
+                        datasets: [{
+                            label: 'จำนวนนักเรียน',
+                            data: [2, 1, 1],
+                            backgroundColor: ['#00A6ED', '#7FB800', '#FFB400'],
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1,
+                                    color: '#9CA3AF' // text-gray-400
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: '#9CA3AF' // text-gray-400
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            ...tooltipTitleCallback.plugins,
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
